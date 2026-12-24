@@ -1,0 +1,121 @@
+.card {
+  position: relative;
+  box-sizing: border-box;
+  border: var(--engen-card-border-width) solid var(--engen-card-border);
+  border-radius: var(--engen-card-radius);
+  background: var(--engen-card-bg);
+  color: var(--engen-card-fg);
+  box-shadow: var(--engen-card-shadow);
+  -webkit-backdrop-filter: blur(var(--engen-card-blur));
+  backdrop-filter: blur(var(--engen-card-blur));
+  font-family: var(--engen-theme-font-body, var(--engen-font-family));
+}
+
+.pad-none {
+  padding: 0;
+}
+.pad-sm {
+  padding: var(--engen-card-padding-sm);
+}
+.pad-md {
+  padding: var(--engen-card-padding-md);
+}
+.pad-lg {
+  padding: var(--engen-card-padding-lg);
+}
+
+/* Tones: with a theme they use its panels; without, sensible fallbacks. */
+.strong {
+  background: var(--engen-theme-card-bg-strong, var(--engen-color-surface));
+}
+.hero {
+  background: var(--engen-theme-hero-bg, var(--engen-color-primary-600));
+  color: var(--engen-theme-hero-text, #fff);
+}
+.promo {
+  background: var(--engen-theme-promo-bg, var(--engen-color-primary-50));
+  color: var(--engen-theme-promo-text, var(--engen-color-text));
+}
+.sidebar {
+  background: var(--engen-theme-sidebar-bg, var(--engen-color-surface));
+  color: var(--engen-theme-sidebar-text, var(--engen-color-text));
+  box-shadow: var(--engen-theme-shadow-panel, var(--engen-card-shadow));
+}
+.accent {
+  background: var(--engen-color-primary-600);
+  color: var(--engen-button-solid-fg);
+}
+.stat1 {
+  background: var(--engen-theme-stat-1-bg, var(--engen-color-primary-50));
+}
+.stat2 {
+  background: var(--engen-theme-stat-2-bg, var(--engen-color-success-bg));
+}
+.stat3 {
+  background: var(--engen-theme-stat-3-bg, var(--engen-color-warning-bg));
+}
+.stat4 {
+  background: var(--engen-theme-stat-4-bg, var(--engen-color-danger-bg));
+}
+
+.interactive {
+  cursor: pointer;
+  transition:
+    transform var(--engen-transition-base),
+    box-shadow var(--engen-transition-base);
+}
+.interactive:hover {
+  transform: translateY(-2px);
+}
+.interactive:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow:
+    0 0 0 3px var(--engen-color-focus-ring),
+    var(--engen-card-shadow);
+}
+
+/* ── surface details a token can't express ── */
+
+/* Sketch: cards sit slightly askew, like notes on a desk. */
+:global([data-engen-surface='sketch']) .card:nth-child(odd) {
+  transform: rotate(-0.4deg);
+}
+:global([data-engen-surface='sketch']) .card:nth-child(even) {
+  transform: rotate(0.5deg);
+}
+
+/* Brutal / pop / pixel: clickable cards press into their shadow. */
+:global(
+    :is([data-engen-surface='brutal'], [data-engen-surface='pop'], [data-engen-surface='pixel'])
+  )
+  .interactive:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+/* Ornate: a fine double frame. */
+:global([data-engen-surface='ornate']) .hero {
+  outline: 1px solid color-mix(in srgb, var(--engen-theme-accent) 45%, transparent);
+  outline-offset: -8px;
+}
+
+/* Paper: a faint grain over the card (an overlay, so the colours stay). */
+:global([data-engen-surface='paper']) .card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+:global([data-engen-surface='paper'][data-engen-mode='dark']) .card::before {
+  mix-blend-mode: screen;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interactive:hover {
+    transform: none;
+  }
+}

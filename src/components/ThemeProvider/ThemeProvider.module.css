@@ -1,0 +1,13 @@
+/* scope="element": the theme paints only this wrapper and its children. */
+.scope {
+  background-color: var(--engen-theme-bg);
+  background-image: var(--engen-theme-bg-image);
+  color: var(--engen-theme-text);
+  font-family: var(--engen-theme-font-body);
+}
+
+.scope :where(h1, h2, h3, h4) {
+  font-family: var(--engen-theme-font-display);
+  font-size-adjust: var(--engen-theme-display-adjust);
+  text-transform: var(--engen-theme-display-case);
+}

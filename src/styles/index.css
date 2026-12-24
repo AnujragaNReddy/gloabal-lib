@@ -5,3 +5,4 @@
  * during `vite build`; only global design tokens live here.
  */
 @import './tokens.css';
+@import './theme.css';

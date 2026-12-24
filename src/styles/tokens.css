@@ -91,6 +91,12 @@
   --engen-button-outlined-fg-hover: #ffffff;
   --engen-button-outlined-bg-active: #003963;
 
+  /* Button · surface (themes with drawn edges / hard shadows set these) */
+  --engen-button-solid-border: transparent;
+  --engen-button-shadow: none;
+  --engen-button-shadow-active: none;
+  --engen-button-active-transform: none;
+
   /* Button · disabled (both variants) */
   --engen-button-disabled-bg: #6d787f;
   --engen-button-disabled-fg: #ffffff;
@@ -185,6 +191,18 @@
   --engen-tag-subtle-fg: #3f4854;
   --engen-tag-solid-bg: #0091da;
   --engen-tag-solid-fg: #ffffff;
+
+  /* Card — themed surface ------------------------------------------------ */
+  --engen-card-bg: var(--engen-color-surface);
+  --engen-card-fg: var(--engen-color-text);
+  --engen-card-border: var(--engen-color-border);
+  --engen-card-border-width: 1px;
+  --engen-card-radius: var(--engen-radius-lg);
+  --engen-card-shadow: var(--engen-shadow-sm);
+  --engen-card-blur: 0px;
+  --engen-card-padding-sm: var(--engen-space-3);
+  --engen-card-padding-md: var(--engen-space-5);
+  --engen-card-padding-lg: 2rem;
 
   /* Toast / flash message -------------------------------------------------- */
   --engen-toast-width: 22rem;

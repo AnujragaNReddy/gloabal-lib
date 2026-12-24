@@ -1,0 +1,268 @@
+.picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--engen-picker-min, 190px), 1fr));
+  gap: var(--engen-space-4);
+}
+
+.compact {
+  --engen-picker-min: 118px;
+  gap: var(--engen-space-3);
+}
+
+.item {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 18px;
+  outline: 3px solid transparent;
+  outline-offset: 3px;
+  transition:
+    transform var(--engen-transition-base),
+    outline-color var(--engen-transition-base);
+}
+
+.item:hover {
+  transform: translateY(-3px);
+}
+
+/* The ring uses the *surrounding* theme's accent, not the card's. */
+.selected {
+  outline-color: var(--engen-color-primary-600);
+}
+
+.item:focus-visible {
+  outline: 3px solid var(--engen-color-primary-600);
+}
+
+/* Everything inside the swatch runs on the previewed theme's variables. */
+.swatch {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(18px * var(--engen-theme-radius-scale));
+  background-color: var(--engen-theme-bg);
+  background-image: var(--engen-theme-bg-image);
+  color: var(--engen-theme-text);
+  font-family: var(--engen-theme-font-body);
+  border: var(--engen-theme-border-width) solid var(--engen-theme-card-border);
+  box-shadow: var(--engen-theme-shadow-card);
+}
+
+.swatch:is(
+  [data-surface='glass'],
+  [data-surface='flat'],
+  [data-surface='paper'],
+  [data-surface='neu']
+) {
+  border-color: color-mix(in srgb, var(--engen-theme-text) 12%, transparent);
+}
+
+.preview {
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  aspect-ratio: 16 / 9;
+}
+
+.side {
+  width: 26%;
+  border-radius: calc(10px * var(--engen-theme-radius-scale));
+  background: var(--engen-theme-sidebar-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 4px;
+}
+
+.avatar {
+  width: 52%;
+  aspect-ratio: 1;
+  margin-bottom: 3px;
+  border-radius: var(--engen-theme-radius-round);
+  background: color-mix(in srgb, var(--engen-theme-sidebar-text) 45%, transparent);
+}
+
+.side i {
+  width: 82%;
+  height: 5px;
+  border-radius: var(--engen-theme-radius-pill);
+  background: color-mix(in srgb, var(--engen-theme-sidebar-text) 35%, transparent);
+}
+
+.side i.on {
+  background: var(--engen-theme-sidebar-active-bg);
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hero {
+  flex: 1.2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  border-radius: calc(10px * var(--engen-theme-radius-scale));
+  background: var(--engen-theme-hero-bg);
+  color: var(--engen-theme-hero-text);
+  box-shadow: var(--engen-theme-shadow-pop);
+}
+
+.hero b {
+  font-family: var(--engen-theme-font-display);
+  font-size: 20px;
+  font-size-adjust: var(--engen-theme-display-adjust);
+  line-height: 1;
+}
+
+.hero em {
+  width: 22px;
+  height: 10px;
+  border-radius: var(--engen-theme-radius-pill);
+  background: var(--engen-theme-hero-button-bg);
+}
+
+.cards {
+  flex: 1;
+  display: flex;
+  gap: 5px;
+}
+
+.card {
+  flex: 1;
+  border-radius: calc(8px * var(--engen-theme-radius-scale));
+  background: var(--engen-theme-card-bg);
+  border: min(var(--engen-theme-border-width), 2px) solid var(--engen-theme-card-border);
+  box-shadow: var(--engen-theme-shadow-pop);
+}
+
+.card + .card {
+  background: var(--engen-theme-stat-2-bg);
+}
+
+/* A little equaliser that dances on hover, in the theme's visualizer style. */
+.eq {
+  height: 14px;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 0 2px;
+}
+
+.eq i {
+  flex: 1;
+  height: calc(var(--h) * 100%);
+  background: var(--engen-theme-viz-1);
+  border-radius: calc(2px * var(--engen-theme-radius-scale))
+    calc(2px * var(--engen-theme-radius-scale)) 0 0;
+  transform-origin: bottom;
+}
+
+.eq:is([data-viz='mirror'], [data-viz='wave']) {
+  align-items: center;
+}
+
+.eq[data-viz='dots'] i {
+  flex: 0 0 5px;
+  height: 5px;
+  border-radius: 50%;
+  margin-bottom: calc(var(--h) * 9px);
+}
+
+.eq:is([data-viz='sketch'], [data-viz='line']) i {
+  background: transparent;
+  border: 1.5px solid var(--engen-theme-viz-1);
+  border-bottom: 0;
+}
+
+.item:hover .eq i {
+  animation: engen-picker-eq 0.6s ease-in-out var(--d) infinite alternate;
+}
+
+@keyframes engen-picker-eq {
+  from {
+    transform: scaleY(0.3);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px 12px;
+  background: var(--engen-theme-card-bg-strong, var(--engen-theme-surface));
+  border-top: 1px solid color-mix(in srgb, var(--engen-theme-text) 10%, transparent);
+}
+
+.meta strong {
+  font-family: var(--engen-theme-font-display);
+  font-size: 16px;
+  font-size-adjust: var(--engen-theme-display-adjust);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--engen-theme-text);
+}
+
+.meta small {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--engen-theme-text-muted);
+}
+
+.tag {
+  margin-top: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--engen-theme-text-faint);
+}
+
+.compact .meta {
+  padding: 6px 8px 8px;
+}
+
+.compact .meta strong {
+  font-size: 12.5px;
+}
+
+.check {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--engen-color-primary-600);
+  color: var(--engen-button-solid-fg, #fff);
+  font-size: 14px;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 25%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .item:hover {
+    transform: none;
+  }
+  .item:hover .eq i {
+    animation: none;
+  }
+}
