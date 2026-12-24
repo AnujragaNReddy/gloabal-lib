@@ -46,7 +46,7 @@ export default tseslint.config(
     languageOptions: { globals: { ...globals.node } },
   },
   {
-    files: ['vite.config.ts', '.storybook/**/*.{ts,tsx}', 'eslint.config.js'],
+    files: ['vite.config.ts', '.storybook/**/*.{ts,tsx}', 'eslint.config.js', '.github/**/*.{js,mjs}'],
     languageOptions: { globals: { ...globals.node } },
   },
   prettier,

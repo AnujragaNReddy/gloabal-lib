@@ -2,7 +2,8 @@
 
 A small, tree-shakeable React component library for Engen apps — Button,
 Dropdown, Select, MultiSelect, Input, Textarea, NumberInput, DateInput,
-Radio/RadioGroup, Tag, Toast and Modal.
+Radio/RadioGroup, Tag, Toast, Modal and Card — plus a full **theme system**
+with 20 ready-made themes (`ThemeProvider`, `ThemePicker`, `ThemeBackdrop`).
 
 > **What's in each version:** [`CHANGELOG.md`](./CHANGELOG.md) (also in Storybook
 > under **Docs → Changelog**). Requires **React 18.2+ or 19** (peer dependency).
@@ -86,6 +87,104 @@ export function Example() {
 ```html
 <html data-theme="dark"></html>
 ```
+
+### Themes
+
+20 complete themes — each sets fonts, corner shape, card surface (glass,
+brutal, neon, paper, clay…), colours and an animated background — and every
+component in this library follows the active theme automatically.
+
+```tsx
+import { ThemeProvider, ThemePicker, ThemeBackdrop, Card, Button } from '@engen/global-lib';
+import '@engen/global-lib/styles.css';
+
+export function App() {
+  return (
+    <ThemeProvider defaultTheme="midnight-aurora" storageKey="my-app.theme">
+      <ThemeBackdrop />
+      <main style={{ position: 'relative' }}>
+        <Card tone="hero" padding="lg">
+          <h1>Hello</h1>
+          <Button>Get started</Button>
+        </Card>
+        <ThemePicker /> {/* click a card: the theme spreads from the click */}
+      </main>
+    </ThemeProvider>
+  );
+}
+```
+
+Built-in theme ids: `slate-breeze`, `lavender-dream`, `midnight-aurora`,
+`neon-sunset`, `pixel-arcade`, `hacker-terminal`, `vinyl-lounge`, `notebook`,
+`brutal-pop`, `deep-ocean`, `forest-calm`, `retro-70s`, `sakura-bloom`,
+`cosmic-galaxy`, `mono-minimal`, `candy-pop`, `soft-clay`, `royal-bollywood`,
+`cafe-latte`, `arctic-frost` (exported as `themePresets`). All pass WCAG AA
+contrast for body, muted and button text.
+
+#### `ThemeProvider`
+
+| Prop                 | Type                                            | Default          |
+| -------------------- | ----------------------------------------------- | ---------------- |
+| `themes`             | `ThemeDefinition[]`                             | `themePresets`   |
+| `defaultTheme`       | `string \| ThemeDefinition` (uncontrolled)      | saved, else first |
+| `theme`              | `string \| ThemeDefinition` (controlled)        | —                |
+| `onThemeChange`      | `(theme: ThemeDefinition) => void`              | —                |
+| `transition`         | `'spread' \| 'fade' \| 'none'`                  | `'spread'`       |
+| `transitionDuration` | `number` (ms; `2800` = slow motion)             | `1100`           |
+| `storageKey`         | `string` — remember the choice in localStorage  | —                |
+| `scope`              | `'document' \| 'element'`                       | `'document'`     |
+| `loadFonts`          | `boolean` — load fonts from Google Fonts        | `true`           |
+| `globalStyles`       | `boolean` — page background, text and heading font | `true`        |
+
+`useTheme()` returns `{ theme, built, themes, setTheme(idOrTheme, { origin, transition }), isTransitioning }`.
+Pass the click event as `origin` and the theme spreads from that point (View
+Transitions API; a colour wave in other browsers; instant with reduced motion).
+`scope="element"` themes just one section of the page.
+
+**No flash on reload:** with `storageKey`, put the init script in `<head>`:
+
+```tsx
+import { themeInitScript } from '@engen/global-lib';
+// index.html / layout: <script dangerouslySetInnerHTML={{ __html: themeInitScript('my-app.theme') }} />
+```
+
+#### `ThemePicker`
+
+Grid of theme cards, each drawn in its own theme. Props: `themes`, `value`,
+`onChange(theme, event)` (omit both inside a provider), `compact`,
+`showDescription`, `previewFonts`, `minItemWidth`, `aria-label`.
+
+#### `ThemeBackdrop`
+
+The theme's moving background: aurora, starfield with shooting stars, synthwave
+grid, code rain, snow, petals, leaves, bubbles, confetti, sparkles, steam,
+spinning vinyl, mandala, 70s sunburst, CRT scanlines. Props: `effect` (default:
+the theme's), `animated`, `intensity`, `getEnergy` (return 0..1 each frame to
+make it react, e.g. to music), `colors`, `position` (`fixed` \| `absolute`),
+`zIndex`. Reduced-motion users get a still frame.
+
+#### `Card`
+
+A panel built the way the theme builds cards. `as`, `tone` (`surface` \|
+`strong` \| `hero` \| `promo` \| `sidebar` \| `accent` \| `stat1`–`stat4`),
+`padding` (`none` \| `sm` \| `md` \| `lg`), `interactive`.
+
+#### Your own themes
+
+```ts
+import { buildTheme, checkThemeContrast, themePresets, type ThemeDefinition } from '@engen/global-lib';
+
+const brand: ThemeDefinition = { ...themePresets[0], id: 'brand', name: 'Brand',
+  colors: { ...themePresets[0].colors, accent: '#e4002b', onAccent: '#ffffff' } };
+
+checkThemeContrast(brand); // [] when every text pair passes WCAG AA
+<ThemeProvider themes={[...themePresets, brand]} defaultTheme="brand" />;
+```
+
+Use the theme in your own CSS through `--engen-theme-*` variables
+(`--engen-theme-accent`, `--engen-theme-card-bg`, `--engen-theme-hero-bg`,
+`--engen-theme-font-display`, `--engen-theme-stat-1`…), or call `buildTheme()`
+and `applyTheme()` directly without React.
 
 ### Overriding tokens
 

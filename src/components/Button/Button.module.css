@@ -17,11 +17,19 @@
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
+  box-shadow: var(--engen-button-shadow);
   transition:
     background-color var(--engen-transition-fast),
     border-color var(--engen-transition-fast),
     color var(--engen-transition-fast),
-    box-shadow var(--engen-transition-fast);
+    box-shadow var(--engen-transition-fast),
+    transform var(--engen-transition-fast);
+}
+
+/* Pressed: themes with hard drop shadows push the button into its shadow. */
+.button:active:not(:disabled) {
+  transform: var(--engen-button-active-transform);
+  box-shadow: var(--engen-button-shadow-active);
 }
 
 .button:focus-visible {
@@ -53,6 +61,7 @@
 
 /* Solid ---------------------------------------------------------------------- */
 .solid {
+  border-color: var(--engen-button-solid-border);
   background-color: var(--engen-button-solid-bg);
   color: var(--engen-button-solid-fg);
 }

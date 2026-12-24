@@ -1,0 +1,235 @@
+.backdrop {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  --engen-backdrop-energy: 0;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.backdrop[data-effect='matrix'] .canvas {
+  opacity: 0.32;
+}
+.backdrop[data-effect='stars'] .canvas {
+  opacity: 0.9;
+}
+.backdrop[data-effect='steam'] .canvas {
+  opacity: 0.7;
+}
+
+/* ── aurora: three drifting colour curtains ── */
+.aurora {
+  position: absolute;
+  width: 70%;
+  height: 55%;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: calc(0.32 + var(--engen-backdrop-energy) * 0.35);
+  mix-blend-mode: screen;
+}
+.a1 {
+  background: var(--engen-backdrop-a);
+  top: -18%;
+  left: -10%;
+}
+.a2 {
+  background: var(--engen-backdrop-b);
+  top: -10%;
+  right: -20%;
+}
+.a3 {
+  background: var(--engen-backdrop-c);
+  bottom: -30%;
+  left: 20%;
+  opacity: calc(0.18 + var(--engen-backdrop-energy) * 0.3);
+}
+.animated .a1 {
+  animation: engen-aurora-1 22s ease-in-out infinite alternate;
+}
+.animated .a2 {
+  animation: engen-aurora-2 28s ease-in-out infinite alternate;
+}
+.animated .a3 {
+  animation: engen-aurora-1 34s ease-in-out infinite alternate-reverse;
+}
+@keyframes engen-aurora-1 {
+  to {
+    transform: translate(18vw, 8vh) scale(1.2, 0.8) rotate(12deg);
+  }
+}
+@keyframes engen-aurora-2 {
+  to {
+    transform: translate(-22vw, 12vh) scale(0.9, 1.25) rotate(-16deg);
+  }
+}
+
+/* ── synthwave: a striped sun over a moving perspective grid ── */
+.sun {
+  position: absolute;
+  left: 50%;
+  bottom: 30%;
+  width: 42vmin;
+  height: 42vmin;
+  transform: translateX(-50%) scale(calc(1 + var(--engen-backdrop-energy) * 0.04));
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 58%,
+      var(--engen-theme-bg, #140a26) 58% 61%,
+      transparent 61% 66%,
+      var(--engen-theme-bg, #140a26) 66% 70%,
+      transparent 70% 76%,
+      var(--engen-theme-bg, #140a26) 76% 81%,
+      transparent 81% 88%,
+      var(--engen-theme-bg, #140a26) 88% 94%
+    ),
+    linear-gradient(180deg, #ffd166 0%, var(--engen-backdrop-a) 70%);
+  opacity: 0.55;
+  filter: drop-shadow(0 0 calc(30px + var(--engen-backdrop-energy) * 40px) var(--engen-backdrop-a));
+}
+.grid {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: 0;
+  height: 32%;
+  background:
+    repeating-linear-gradient(90deg, var(--engen-backdrop-a) 0 2px, transparent 2px 80px),
+    repeating-linear-gradient(180deg, var(--engen-backdrop-b) 0 2px, transparent 2px 46px);
+  transform: perspective(300px) rotateX(62deg);
+  transform-origin: bottom;
+  mask-image: linear-gradient(180deg, transparent, #000 40%);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 40%);
+  opacity: calc(0.45 + var(--engen-backdrop-energy) * 0.4);
+}
+.animated .grid {
+  animation: engen-grid-run 1.6s linear infinite;
+}
+@keyframes engen-grid-run {
+  to {
+    background-position:
+      0 0,
+      0 46px;
+  }
+}
+
+/* ── vinyl: a record turning in the corner ── */
+.vinyl {
+  position: absolute;
+  right: -16vmin;
+  bottom: -16vmin;
+  width: 62vmin;
+  height: 62vmin;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--engen-backdrop-a) 0 15%, #1a120d 15.5% 17%, transparent 17.5%),
+    repeating-radial-gradient(circle, #120c08 0 2px, #1d140e 2px 4px);
+  box-shadow:
+    0 0 0 2px rgb(255 255 255 / 3%),
+    0 30px 80px rgb(0 0 0 / 50%);
+  opacity: 0.55;
+}
+.vinyl::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 30deg,
+    transparent 0 20%,
+    rgb(255 255 255 / 8%) 25%,
+    transparent 30% 70%,
+    rgb(255 255 255 / 6%) 75%,
+    transparent 80%
+  );
+}
+.animated .vinyl {
+  animation: engen-spin 3.2s linear infinite;
+}
+
+/* ── mandala: a slowly turning rosette ── */
+.mandala {
+  position: absolute;
+  right: -20vmin;
+  top: -20vmin;
+  width: 80vmin;
+  height: 80vmin;
+  border-radius: 50%;
+  opacity: calc(0.14 + var(--engen-backdrop-energy) * 0.12);
+  background:
+    repeating-conic-gradient(from 0deg, var(--engen-backdrop-a) 0 3deg, transparent 3deg 15deg),
+    radial-gradient(
+      circle,
+      transparent 0 18%,
+      var(--engen-backdrop-a) 18% 19%,
+      transparent 19% 32%,
+      var(--engen-backdrop-a) 32% 33%,
+      transparent 33% 46%,
+      var(--engen-backdrop-a) 46% 47%,
+      transparent 47%
+    );
+  mask-image: radial-gradient(
+    circle,
+    #000 0 30%,
+    transparent 30.5% 34%,
+    #000 34.5% 62%,
+    transparent 70%
+  );
+  -webkit-mask-image: radial-gradient(
+    circle,
+    #000 0 30%,
+    transparent 30.5% 34%,
+    #000 34.5% 62%,
+    transparent 70%
+  );
+}
+.animated .mandala {
+  animation: engen-spin 90s linear infinite;
+}
+
+/* ── 70s: sunburst rays from the corner ── */
+.groove {
+  position: absolute;
+  left: -40vmin;
+  top: -40vmin;
+  width: 100vmin;
+  height: 100vmin;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgb(224 160 48 / 12%) 0 6deg,
+    transparent 6deg 14deg
+  );
+  mask-image: radial-gradient(circle, #000 20%, transparent 65%);
+  -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 65%);
+}
+.animated .groove {
+  animation: engen-spin 120s linear infinite;
+}
+
+@keyframes engen-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── CRT: scanlines and a vignette over the content ── */
+.scanlines,
+.crt {
+  inset: 0;
+  z-index: 2147482000;
+  pointer-events: none;
+}
+.scanlines {
+  background: repeating-linear-gradient(180deg, rgb(0 0 0 / 16%) 0 1px, transparent 1px 3px);
+  mix-blend-mode: multiply;
+}
+.crt {
+  background: radial-gradient(ellipse at center, transparent 60%, rgb(0 0 0 / 35%) 100%);
+}
